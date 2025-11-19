@@ -3,6 +3,8 @@ package org.example;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.time.Duration;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BinarySearchTest {
@@ -25,20 +27,38 @@ public class BinarySearchTest {
     @DisplayName("T_found_left: find leftmost (>=2 loops) — covers mid@9->12/13 and left@13->8")
     void T_found_left() {
         int[] arr = {1, 3, 5, 7, 9};
-        assertEquals(0, BinarySearch.binarySearch(arr, 1));
-    }
 
+        assertTimeoutPreemptively(Duration.ofMillis(200), () -> {
+            assertEquals(0, BinarySearch.binarySearch(arr, 1));
+        });
+
+    }
     @Test
-    @DisplayName("T_shift_right: find rightmost (>=2 loops) — covers mid@9->12 and left updates")
+    @DisplayName("T_shift_right")
     void T_shift_right() {
         int[] arr = {1, 3, 5, 7, 9};
-        assertEquals(4, BinarySearch.binarySearch(arr, 9));
+        assertTimeoutPreemptively(Duration.ofMillis(200), () -> {
+            assertEquals(4, BinarySearch.binarySearch(arr, 9));
+        });
     }
 
     @Test
-    @DisplayName("T_not_found: not found (>=2 loops) — covers right updates and final return -1")
+    @DisplayName("T_not_found")
     void T_not_found() {
         int[] arr = {1, 3, 5, 7, 9};
-        assertEquals(-1, BinarySearch.binarySearch(arr, 10));
+
+        assertTimeoutPreemptively(Duration.ofMillis(200), () -> {
+            assertEquals(-1, BinarySearch.binarySearch(arr, 10));
+        });
     }
+
+    @Test
+    void T_mid_plus_one_case() {
+        int[] arr = {1, 2, 3, 4, 5};
+
+        assertTimeoutPreemptively(Duration.ofMillis(200), () -> {
+            assertEquals(3, BinarySearch.binarySearch(arr, 4));
+        });
+    }
+
 }
